@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Ghost - Una Sinfonía Oscura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-red: #8B0000;
+            --deep-purple: #2D1B3D;
+            --midnight: #0a0a0a;
+            --silver: #C0C0C0;
+            --bone: #E8E8D8;
+            --shadow: rgba(139, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--midnight);
+            color: var(--bone);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="rgba(139,0,0,0.5)" stroke="%23C0C0C0" stroke-width="1"/></svg>'), auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(45, 27, 61, 0.2) 0%, transparent 50%),
+                linear-gradient(180deg, var(--midnight) 0%, #1a0a1a 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .fog {
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="noise"><feTurbulence baseFrequency="0.02" numOctaves="3"/></filter><rect width="300" height="300" filter="url(%23noise)" opacity="0.03"/></svg>');
+            animation: fogMove 60s linear infinite;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50px, -50px) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(4rem, 12vw, 9rem);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--bone);
+            text-shadow: 
+                0 0 30px var(--blood-red),
+                0 0 60px var(--blood-red),
+                3px 3px 0 var(--deep-purple),
+                6px 6px 0 rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 30px var(--blood-red),
+                    0 0 60px var(--blood-red),
+                    3px 3px 0 var(--deep-purple),
+                    6px 6px 0 rgba(0,0,0,0.5);
+            }
+            50% { 
+                text-shadow: 
+                    0 0 40px var(--blood-red),
+                    0 0 80px var(--blood-red),
+                    0 0 100px var(--blood-red),
+                    3px 3px 0 var(--deep-purple),
+                    6px 6px 0 rgba(0,0,0,0.5);
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-style: italic;
+            color: var(--silver);
+            letter-spacing: 0.15em;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(20px); }
+        }
+
+        .ornament {
+            font-size: 2rem;
+            color: var(--blood-red);
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            padding: 60px 20px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(20, 10, 20, 0.9), rgba(10, 5, 15, 0.95));
+            border: 2px solid var(--deep-purple);
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--blood-red), var(--deep-purple), var(--blood-red));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--blood-red);
+            box-shadow: 0 20px 60px rgba(139, 0, 0, 0.4);
+        }
+
+        .card:hover::before { opacity: 0.3; }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--blood-red);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--bone);
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .card p {
+            line-height: 1.8;
+            color: var(--silver);
+            font-size: 1.1rem;
+        }
+
+        .quote-section {
+            text-align: center;
+            padding: 80px 20px;
+            margin: 80px 0;
+            position: relative;
+            background: linear-gradient(to bottom, transparent, rgba(139, 0, 0, 0.05), transparent);
+        }
+
+        .quote-section::before, .quote-section::after {
+            content: '❦';
+            position: absolute;
+            font-size: 4rem;
+            color: var(--blood-red);
+            opacity: 0.3;
+        }
+
+        .quote-section::before {
+            top: 20px; left: 50%;
+            transform: translateX(-50%) rotate(180deg);
+        }
+
+        .quote-section::after {
+            bottom: 20px; left: 50%;
+            transform: translateX(-50%);
+        }
+
+        blockquote {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-style: italic;
+            color: var(--bone);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            padding: 0 60px;
+        }
+
+        blockquote::before, blockquote::after {
+            content: '"';
+            font-size: 6rem;
+            color: var(--blood-red);
+            opacity: 0.5;
+            position: absolute;
+            font-family: Georgia, serif;
+        }
+
+        blockquote::before { top: -30px; left: 0; }
+        blockquote::after { bottom: -60px; right: 0; }
+
+        .gallery {
+            padding: 60px 20px;
+            margin-bottom: 60px;
+        }
+
+        .gallery h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--bone);
+            margin-bottom: 50px;
+            letter-spacing: 0.1em;
+        }
+
+        .spotify-section {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .spotify-section h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--bone);
+            margin-bottom: 25px;
+            letter-spacing: 0.05em;
+        }
+
+        .spotify-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid var(--blood-red);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(139, 0, 0, 0.4);
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .music-card {
+            background: linear-gradient(145deg, rgba(20, 10, 20, 0.95), rgba(10, 5, 15, 0.98));
+            border: 2px solid var(--deep-purple);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .music-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--blood-red);
+            box-shadow: 0 20px 60px rgba(139, 0, 0, 0.4);
+        }
+
+        .music-header {
+            padding: 25px 25px 20px;
+            background: linear-gradient(to bottom, rgba(45, 27, 61, 0.4), transparent);
+        }
+
+        .music-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--bone);
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .song-album {
+            font-size: 0.95rem;
+            color: var(--silver);
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .audio-container {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(45, 27, 61, 0.3));
+            border-top: 1px solid var(--deep-purple);
+        }
+
+        .audio-container audio {
+            width: 100%;
+            height: 54px;
+            outline: none;
+            filter: sepia(50%) hue-rotate(300deg) saturate(2);
+        }
+        
+        .audio-container audio::-webkit-media-controls-panel {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(45, 27, 61, 0.4));
+        }
+        
+        /* Hacer los controles de audio más grandes en móvil */
+        @media (max-width: 768px) {
+            .audio-container {
+                padding: 15px;
+            }
+            
+            .audio-container audio {
+                height: 48px;
+            }
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .album {
+            background: rgba(20, 10, 20, 0.8);
+            border: 1px solid var(--deep-purple);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .album::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .album:hover::before { left: 100%; }
+
+        .album:hover {
+            transform: translateY(-5px);
+            border-color: var(--blood-red);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+        }
+
+        .album h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--bone);
+            margin-bottom: 10px;
+        }
+
+        .album-year {
+            font-size: 0.9rem;
+            color: var(--silver);
+            font-style: italic;
+        }
+
+        .message-section {
+            background: linear-gradient(135deg, rgba(45, 27, 61, 0.3), rgba(139, 0, 0, 0.2));
+            border: 2px solid var(--deep-purple);
+            border-left: 6px solid var(--blood-red);
+            padding: 60px 40px;
+            margin: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-section::before {
+            content: '♥';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20rem;
+            color: var(--blood-red);
+            opacity: 0.03;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .message-section h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--bone);
+            margin-bottom: 30px;
+            letter-spacing: 0.05em;
+        }
+
+        .message-section p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--silver);
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid var(--deep-purple);
+            margin-top: 100px;
+        }
+
+        footer p {
+            color: var(--silver);
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .skull {
+            font-size: 2rem;
+            margin: 20px 0;
+            opacity: 0.5;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+        .card:nth-child(4) { animation-delay: 0.8s; }
+
+        /* Responsive Design - Mobile First */
+        @media (max-width: 768px) {
+            header { 
+                padding: 60px 15px 40px; 
+            }
+            
+            .logo {
+                font-size: clamp(3rem, 15vw, 5rem);
+                text-shadow: 
+                    0 0 20px var(--blood-red),
+                    0 0 40px var(--blood-red),
+                    2px 2px 0 var(--deep-purple),
+                    4px 4px 0 rgba(0,0,0,0.5);
+            }
+            
+            .subtitle {
+                font-size: clamp(1rem, 4vw, 1.4rem);
+                padding: 0 10px;
+            }
+            
+            .cards-section { 
+                grid-template-columns: 1fr; 
+                gap: 25px;
+                padding: 40px 15px;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+            
+            .card h2 {
+                font-size: 1.6rem;
+            }
+            
+            .card p {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            
+            .card-icon {
+                font-size: 2.5rem;
+            }
+            
+            blockquote { 
+                padding: 0 30px;
+                font-size: clamp(1.2rem, 5vw, 1.8rem);
+            }
+            
+            blockquote::before, blockquote::after {
+                font-size: 4rem;
+            }
+            
+            blockquote::before { top: -20px; }
+            blockquote::after { bottom: -40px; }
+            
+            .quote-section {
+                padding: 60px 15px;
+                margin: 60px 0;
+            }
+            
+            .quote-section::before, .quote-section::after {
+                font-size: 3rem;
+            }
+            
+            .gallery {
+                padding: 40px 15px;
+            }
+            
+            .gallery h2 {
+                font-size: 2.2rem;
+                margin-bottom: 30px;
+            }
+            
+            .spotify-section h3 {
+                font-size: 1.4rem;
+                padding: 0 15px;
+            }
+            
+            .spotify-container {
+                margin: 0 10px;
+            }
+            
+            .music-grid { 
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .music-card {
+                margin: 0 5px;
+            }
+            
+            .music-header {
+                padding: 20px 15px 15px;
+            }
+            
+            .music-header h3 {
+                font-size: 1.3rem;
+            }
+            
+            .song-album {
+                font-size: 0.85rem;
+            }
+            
+            .album-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+            
+            .album {
+                padding: 20px 15px;
+            }
+            
+            .album h3 {
+                font-size: 1.1rem;
+            }
+            
+            .message-section { 
+                padding: 40px 20px;
+                margin: 60px 10px;
+            }
+            
+            .message-section h2 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+            
+            .message-section p {
+                font-size: 1.1rem;
+                line-height: 1.7;
+            }
+            
+            .message-section::before {
+                font-size: 12rem;
+            }
+            
+            footer {
+                padding: 40px 15px;
+            }
+            
+            footer p {
+                font-size: 1rem;
+            }
+        }
+        
+        /* iPhone 11 y similares (414px) */
+        @media (max-width: 414px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .logo {
+                font-size: clamp(2.5rem, 12vw, 4rem);
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                letter-spacing: 0.1em;
+            }
+            
+            .ornament {
+                font-size: 1.5rem;
+            }
+            
+            .card {
+                padding: 25px 15px;
+            }
+            
+            .card h2 {
+                font-size: 1.4rem;
+            }
+            
+            .card p {
+                font-size: 0.95rem;
+            }
+            
+            blockquote {
+                padding: 0 20px;
+                font-size: 1.3rem;
+            }
+            
+            blockquote::before, blockquote::after {
+                font-size: 3rem;
+            }
+            
+            .music-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .message-section {
+                margin: 40px 5px;
+                padding: 30px 15px;
+            }
+            
+            .message-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .message-section p {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Pantallas muy pequeñas */
+        @media (max-width: 375px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .card {
+                padding: 20px 12px;
+            }
+            
+            .card h2 {
+                font-size: 1.3rem;
+            }
+            
+            blockquote {
+                font-size: 1.2rem;
+                padding: 0 15px;
+            }
+            
+            .message-section h2 {
+                font-size: 1.6rem;
+            }
+            
+            .message-section p {
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* Landscape mode para móviles */
+        @media (max-height: 500px) and (orientation: landscape) {
+            header {
+                padding: 40px 20px 30px;
+            }
+            
+            .logo {
+                font-size: 3rem;
+                margin-bottom: 10px;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+            
+            .ornament {
+                font-size: 1.5rem;
+                margin: 15px 0;
+            }
+            
+            .quote-section {
+                padding: 40px 20px;
+            }
+            
+            .message-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">GHOST</h1>
+            <p class="subtitle">Tu banda favorita (y resulta que si me gustan algunas canciones)</p>
+            <div class="ornament">⛧</div>
+        </header>
+
+        <section class="cards-section">
+            <div class="card fade-in">
+                <div class="card-icon">👻</div>
+                <h2>La Banda</h2>
+                <p>Ghost es de Suecia y empezaron en 2006. nadie sabía quién era el vocalista por años, todo misterioso con sus máscaras. El líder es Papa Emeritus (bueno, hay varios Papas, es una historia larga jaja) y los otros son los Nameless Ghouls.</p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">🎭</div>
+                <h2>Sus Shows</h2>
+                <p>Sus conciertos son como una misa. Se visten con máscaras de esqueletos y hacen un shows bien teatrales. Es metal pero también es como ir a ver una obra de teatro... en fin, tú me entiendes mejor que nadie por qué es genial.</p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">🕯️</div>
+                <h2>La Música</h2>
+                <p>Mezclan metal pesado con melodías que se te quedan pegadas.  no es el típico metal gritón. Tienen influencias de bandas viejas de los 70s y se nota que le ponen amor a cada canción.</p>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">⚜️</div>
+                <h2>Por Qué Valen</h2>
+                <p>Han ganado varios Grammys y tienen millones de fans en todo el mundo. Hicieron que el metal sea cool otra vez y demostraron que puedes ser pesado y melódico al mismo tiempo. Básicamente, son chingones.</p>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <blockquote>
+                Me acuerdo cuando me enseñaste Ghost por primera vez... no voy a mentir, al principio pensé que estaba raro jajaja, pero ahora cada vez que veo algo relacionado pienso en ti 
+            </blockquote>
+        </section>
+
+        <section class="gallery">
+            <h2>Las Canciones</h2>
+            <p style="text-align: center; color: var(--silver); font-size: 1.2rem; margin-bottom: 40px; font-style: italic;">
+                Convertí los videos a MP3 para que puedas escucharlos cuando quieras, sin internet ni nada 🖤
+            </p>
+
+            <!-- Spotify Playlist completa -->
+            <div class="spotify-section">
+                <h3>🎧 Todas las Canciones de Ghost</h3>
+                <div class="spotify-container">
+                    <iframe style="border-radius: 12px;" src="https://open.spotify.com/embed/artist/1Qp56T7n950O3EGMsSl81D?utm_source=generator" width="100%" height="500" frameBorder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+                <p style="color: var(--silver); font-style: italic; margin-top: 20px; font-size: 1.1rem;">
+                    Por si quieres escuchar más musicas que no pude descargar
+                </p>
+            </div>
+
+            <!-- Audio locales descargados -->
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.8rem; color: var(--bone); margin: 60px 0 40px; text-align: center; letter-spacing: 0.05em;">
+                🎵 Las Canciones (Audio)
+            </h3>
+            
+            <div class="music-grid">
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>Square Hammer</h3>
+                        <p class="song-album">Popestar EP (2016)</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="square-hammer.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>Dance Macabre</h3>
+                        <p class="song-album">Prequelle (2018)</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="dance-macabre.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>Mary On A Cross</h3>
+                        <p class="song-album">Seven Inches of Satanic Panic (2019)</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="mary-on-a-cross.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>Rats</h3>
+                        <p class="song-album">Prequelle (2018)</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="rats.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>Cirice</h3>
+                        <p class="song-album">Meliora (2015) • Ganadora del Grammy</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="cirice.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>From The Pinnacle To The Pit</h3>
+                        <p class="song-album">Meliora (2015)</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="from-the-pinnacle-to-the-pit.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>He Is</h3>
+                        <p class="song-album">Meliora (2015) • Balada Épica</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="he-is.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-header">
+                        <h3>Ritual</h3>
+                        <p class="song-album">Infestissumam (2013) • Clásico Oscuro</p>
+                    </div>
+                    <div class="audio-container">
+                        <audio controls>
+                            <source src="ritual.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 80px; margin-bottom: 40px;">Sus Álbumes</h2>
+            <div class="album-grid">
+                <div class="album">
+                    <h3>Opus Eponymous</h3>
+                    <p class="album-year">2010</p>
+                </div>
+                <div class="album">
+                    <h3>Infestissumam</h3>
+                    <p class="album-year">2013</p>
+                </div>
+                <div class="album">
+                    <h3>Meliora</h3>
+                    <p class="album-year">2015</p>
+                </div>
+                <div class="album">
+                    <h3>Prequelle</h3>
+                    <p class="album-year">2018</p>
+                </div>
+                <div class="album">
+                    <h3>Impera</h3>
+                    <p class="album-year">2022</p>
+                </div>
+                <div class="album">
+                    <h3>Phantomime</h3>
+                    <p class="album-year">2023</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="message-section">
+            <h2>Para Jenny ♥</h2>
+            <p>
+                Hice esta página porque sé que Ghost te encanta. espero que te guste. Todavía me gustas mucho, y sé que lo cagué, pero quería que supieras que pienso en ti cada vez que escucho estas canciones y que me encantaria poder tener otra oportunidad en tu vida.
+            </p>
+        </section>
+
+        <footer>
+            <div class="skull">☠</div>
+            <p>Hecho con todo el cariño del mundo</p>
+            <div class="ornament">⛧</div>
+        </footer>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const fog = document.querySelector('.fog');
+            fog.style.transform = `translate(${scrolled * 0.05}px, ${scrolled * 0.05}px)`;
+        });
+
+        const cards = document.querySelectorAll('.card');
+        
+        // Detectar si es dispositivo táctil
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        if (!isTouchDevice) {
+            // Solo aplicar efectos 3D en dispositivos no táctiles
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        function createFloatingSymbol() {
+            const symbols = ['♥', '✦', '✧', '⛧'];
+            const symbol = document.createElement('div');
+            symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            symbol.style.position = 'fixed';
+            symbol.style.left = Math.random() * 100 + 'vw';
+            symbol.style.top = '100vh';
+            symbol.style.fontSize = Math.random() * 20 + 20 + 'px';
+            symbol.style.color = `rgba(139, 0, 0, ${Math.random() * 0.3 + 0.1})`;
+            symbol.style.pointerEvents = 'none';
+            symbol.style.zIndex = '1';
+            symbol.style.transition = 'all 8s linear';
+            document.body.appendChild(symbol);
+            setTimeout(() => {
+                symbol.style.top = '-100px';
+                symbol.style.left = (parseFloat(symbol.style.left) + (Math.random() - 0.5) * 100) + 'vw';
+                symbol.style.opacity = '0';
+            }, 100);
+            setTimeout(() => symbol.remove(), 8000);
+        }
+
+        setInterval(createFloatingSymbol, 3000);
+    </script>
+</body>
+</html>
